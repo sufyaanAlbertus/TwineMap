@@ -1,0 +1,194 @@
+:: StoryTitle
+TwineMap
+
+
+:: StoryData
+{
+  "ifid": "9BAFE12A-2FD2-4BCD-A2F3-E56383595A40",
+  "format": "Chapbook",
+  "format-version": "2.3.0",
+  "start": "OpeningHook",
+  "zoom": 0.6
+}
+
+
+:: Continue→NPCHub_1 {"position":"1300,1100","size":"200,200"}
+\:: NPCHub_1
+Eismo adjusts the straps on his cloak.
+
+“No matter what you’re feeling… we still have a task ahead.”
+
+[[“What’s the plan?”→PlayerHub_1]]
+[[“Just tell me where we’re going.”→PlayerHub_1]]
+
+
+
+:: End Scene→OpeningHook {"position":"1300,2325","size":"200,200"}
+
+
+
+:: OpeningHook {"position":"1350,125","size":"100,100"}
+\:: OpeningHook
+Eismo steps into your path, his eyes narrowing as he studies you.
+
+"You still hear them, don’t you?"
+
+[[“Yes, every night.”→YesEveryNight]]
+[[“No… just echoes.”→NoJustEchoes]]
+
+
+
+:: “I can face it.”→PlayerHub_2 {"position":"1175,2050","size":"200,200"}
+\:: ImmediateGoal
+You and Eismo begin the long walk toward Hollow Keep.
+
+Regardless of what was said… the path is set.
+
+**New Quest Added:**  
+Recover the first Sigil Fragment from the Hollow Keep.
+
+<<if $bond > 0>>
+Eismo walks closer beside you, ready to share the weight.
+<<else>>
+Eismo keeps a quiet distance, the tension thick between you.
+<</if>>
+
+[[End Scene→OpeningHook]]  <!-- Remove this link if not looping -->
+
+
+
+:: “I’m ready.”→NPCHub_2 {"position":"1475,1700","size":"200,200"}
+\:: NPCHub_2
+“Hollow Keep,” Eismo says.  
+“That’s where the first Sigil fragment is buried. And where… your past still lingers.”
+
+He pauses, watching your reaction closely.
+
+[[“I can face it.”→PlayerHub_2]]
+[[“Let’s just get this over with.”→PlayerHub_2]]
+
+
+
+:: “Just tell me where we’re going.”→PlayerHub_1 {"position":"1600,1350","size":"200,200"}
+\:: PlayerHub_1
+You steady yourself, focusing on the road ahead.
+
+[[“Start talking.”→NPCHub_2]]
+[[“I’m ready.”→NPCHub_2]]
+
+
+
+:: “Let’s just get this over with.”→PlayerHub_2 {"position":"1475,2050","size":"200,200"}
+\:: ImmediateGoal
+You and Eismo begin the long walk toward Hollow Keep.
+
+Regardless of what was said… the path is set.
+
+**New Quest Added:**  
+Recover the first Sigil Fragment from the Hollow Keep.
+
+<<if $bond > 0>>
+Eismo walks closer beside you, ready to share the weight.
+<<else>>
+Eismo keeps a quiet distance, the tension thick between you.
+<</if>>
+
+[[End Scene→OpeningHook]]  <!-- Remove this link if not looping -->
+
+
+
+:: “Maybe… I just can’t face it.”→CantFaceIt {"position":"1800,700","size":"200,200"}
+\:: CantFaceIt
+“Maybe… I just can’t face it.”
+
+Eismo exhales slowly.
+“Then let me help you face it.”
+
+<<set $bond += 1>>
+
+[[Continue→NPCHub_1]]
+
+
+
+:: “No… just echoes.”→NoJustEchoes {"position":"1575,400","size":"200,200"}
+\:: NoJustEchoes
+You shrug lightly. “No… just echoes.”
+
+Eismo arches a brow.
+“You always did hide behind calm words.”
+
+[[“You think I’m lying?”→YouThinkImLying]]
+[[“Maybe… I just can’t face it.”→CantFaceIt]]
+
+
+
+:: “Start talking.”→NPCHub_2 {"position":"1125,1700","size":"200,200"}
+\:: NPCHub_2
+“Hollow Keep,” Eismo says.  
+“That’s where the first Sigil fragment is buried. And where… your past still lingers.”
+
+He pauses, watching your reaction closely.
+
+[[“I can face it.”→PlayerHub_2]]
+[[“Let’s just get this over with.”→PlayerHub_2]]
+
+
+
+:: “Stay back. This is my burden.”→StayBack {"position":"1150,700","size":"200,200"}
+\:: StayBack
+“Stay back. This is my burden.”
+
+Eismo’s jaw tightens.
+“You still think pushing people away will drown the noise?”
+
+<<set $bond -= 1>>
+
+[[Continue→NPCHub_1]]
+
+
+
+:: “Thank you, Eismo.”→ThankYou {"position":"875,700","size":"200,200"}
+\:: ThankYou
+Your voice cracks just slightly. “Thank you, Eismo.”
+
+He nods once, quietly relieved.  
+“You don’t have to carry this alone, Marcus.”
+
+<<set $bond += 1>>
+
+[[Continue→NPCHub_1]]
+
+
+
+:: “What’s the plan?”→PlayerHub_1 {"position":"1075,1350","size":"200,200"}
+\:: PlayerHub_1
+You steady yourself, focusing on the road ahead.
+
+[[“Start talking.”→NPCHub_2]]
+[[“I’m ready.”→NPCHub_2]]
+
+
+
+:: “Yes, every night.”→YesEveryNight {"position":"1000,425","size":"200,200"}
+\:: YesEveryNight
+You inhale sharply. “Yes… every night.”
+
+Eismo softens, the harshness in his eyes fading.
+“Then let me walk beside the noise.”
+
+[[“Thank you, Eismo.”→ThankYou]]
+[[“Stay back. This is my burden.”→StayBack]]
+
+
+
+:: “You think I’m lying?”→YouThinkImLying {"position":"1450,700","size":"200,200"}
+\:: YouThinkImLying
+“You think I’m lying?”
+
+Eismo folds his arms.
+“I think you’re afraid to hear what’s still chasing you.”
+
+<<set $bond -= 1>>
+
+[[Continue→NPCHub_1]]
+
